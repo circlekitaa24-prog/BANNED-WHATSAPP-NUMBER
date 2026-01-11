@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BANNED WHATSAPP NUMBER</title>
+<style>
+body {
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 420px;
+    border: 1px solid #00ff00;
+    padding: 20px;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+h1 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: black;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+}
+
+.profile, .terminal {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px dashed #00ff00;
+    display: none;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #00ff00;
+    color: black;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00ff00;
+}
+
+button:hover {
+    background: #00cc00;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>BANNED WHATSAPP NUMBER</h1>
+
+    <input id="myNumber" placeholder="Masukkan nomor Anda">
+    <div class="profile" id="myProfile"></div>
+
+    <input id="targetNumber" placeholder="Masukkan nomor target">
+    <div class="profile" id="targetProfile"></div>
+
+    <button onclick="startBan()">BANNED</button>
+
+    <div class="terminal" id="terminal"></div>
+</div>
+
+<script>
+function randomIP() {
+    return `${rand()}.${rand()}.${rand()}.${rand()}`;
+}
+function rand() {
+    return Math.floor(Math.random() * 255);
+}
+
+function showProfile(number, el) {
+    el.style.display = "block";
+    el.innerHTML = `
+    <b>Profil ditemukan</b><br>
+    Nomor: ${number}<br>
+    IP: ${randomIP()}<br>
+    Server: whatsapp-${Math.floor(Math.random()*9)}.meta.net<br>
+    Status: Online<br>
+    Location: Jakarta, Indonesia
+    `;
+}
+
+myNumber.oninput = () => {
+    if (myNumber.value.length >= 10) {
+        showProfile(myNumber.value, myProfile);
+    }
+};
+
+targetNumber.oninput = () => {
+    if (targetNumber.value.length >= 10) {
+        showProfile(targetNumber.value, targetProfile);
+    }
+};
+
+function startBan() {
+    let t = document.getElementById("terminal");
+    t.style.display = "block";
+    t.innerHTML = "";
+
+    let logs = [
+        "[+] Initializing exploit engine...",
+        "[+] Scanning WhatsApp servers...",
+        "[+] Target IP: " + randomIP(),
+        "[+] Connected to server: whatsapp-core.meta.net",
+        "[+] Injecting ban request...",
+        "[+] Clearing account session...",
+        "[+] Finalizing process..."
+    ];
+
+    let i = 0;
+    let interval = setInterval(() => {
+        t.innerHTML += logs[i] + "<br>";
+        i++;
+        if (i >= logs.length) {
+            clearInterval(interval);
+            setTimeout(() => {
+                alert("✅ NOMOR TARGET TELAH DI BANNED");
+            }, 600);
+        }
+    }, 900);
+}
+</script>
+
+</body>
+</html>
